@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.hyperframes/
+.venv/
+__pycache__/
+renders/
+render-runs.jsonl
+stills/
+assets/audio/

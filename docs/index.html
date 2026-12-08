@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청설모 잡학 쇼츠 만드는 방법</title>
+<style>
+  :root { color-scheme: light; --paper:#f7f7f0; --ink:#162a23; --muted:#4c5a50; --line:#c8d1c5; --accent:#254f3a; --panel:#e9efe5; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:16px; line-height:1.68; word-break:keep-all; overflow-wrap:anywhere; }
+  main,footer { width:min(100% - 44px,1050px); margin-inline:auto; }
+  header { padding:60px 0 36px; border-bottom:1px solid var(--line); }
+  header p, section > p { max-width:73ch; }
+  .date,figcaption,.note { color:var(--muted); font-size:.9rem; }
+  .date { font-weight:700; margin:0 0 12px; }
+  .date time { font-variant-numeric:tabular-nums; }
+  h1,h2,h3,h4,p { margin-top:0; }
+  h1,h2,h3,h4 { line-height:1.25; letter-spacing:-.045em; }
+  h1 { font-size:clamp(2.4rem,6.6vw,5.4rem); margin-bottom:20px; max-width:14ch; }
+  h2 { font-size:clamp(1.65rem,3.4vw,2.65rem); margin-bottom:20px; }
+  h3 { font-size:1.18rem; margin-bottom:7px; }
+  .lead { font-size:clamp(1rem,2.1vw,1.3rem); margin-bottom:24px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:23px; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  a:hover { text-decoration-thickness:2px; }
+  :focus-visible { outline:3px solid #557738; outline-offset:4px; }
+  .button { display:inline-block; padding:10px 16px; border-radius:6px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; }
+  .button:hover { background:#152d20; }
+  section { padding:40px 0; border-bottom:1px solid var(--line); }
+  .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  figure { margin:0; min-width:0; }
+  video { width:100%; aspect-ratio:9/16; display:block; object-fit:contain; background:#17251e; border-radius:10px; }
+  figcaption { margin-top:10px; font-variant-numeric:tabular-nums; }
+  .gallery h4 { font-size:1.13rem; margin:5px 0 9px; }
+  .gallery-featured { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .case-heading { font-size:1.32rem; margin:28px 0 16px; }
+  .gallery + .case-heading { margin-top:42px; }
+  .case-links { font-size:.9rem; }
+  @media(max-width:900px) { .gallery-featured { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .gallery p { font-size:.96rem; margin-bottom:8px; }
+  .steps { margin:0; padding:0; list-style:none; counter-reset:step; }
+  .steps li { counter-increment:step; display:grid; grid-template-columns:3rem 1fr; gap:10px; padding:16px 0 12px; border-top:1px solid var(--line); }
+  .steps li::before { content:counter(step,decimal-leading-zero); font-family:ui-monospace,monospace; color:var(--muted); }
+  .steps p { margin-bottom:0; }
+  .table { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th,td { border-bottom:1px solid var(--line); text-align:left; padding:10px 12px 10px 0; vertical-align:top; }
+  th:first-child,td:first-child { width:24%; min-width:100px; }
+  th { font-size:.9rem; color:var(--muted); }
+  code { font-family:ui-monospace,SFMono-Regular,monospace; font-size:.88em; overflow-wrap:anywhere; }
+  :not(pre) > code { background:var(--panel); padding:1px 4px; border-radius:4px; }
+  pre { padding:14px 16px; background:#182a22; color:#f3f7ed; border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .prompt { margin:14px 0 22px; padding:16px 19px; background:var(--panel); border-left:3px solid var(--accent); }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  footer { padding:22px 0 42px; }
+  @media(max-width:680px) {
+    main,footer { width:calc(100% - 32px); }
+    header { padding-top:35px; }
+    section { padding:30px 0; }
+    .gallery,.gallery-featured,.pair { grid-template-columns:1fr; }
+    .gallery { gap:32px; }
+    video { max-width:340px; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="date">jay · 제작 로그북 · <time datetime="2026-12-08">2026.12.08</time></p>
+  <h1>청설모 잡학<br>쇼츠 만드는 방법</h1>
+  <p class="lead">아이디어 한 줄에서 출발해 컷별 대본을 쓰고, 스틸이나 초벌을 보며 고친다. 서울→부산 자동차 편은 스틸 6라운드에서 화면 방향을 정했고, 출국 목적지 편은 스틸 5판과 렌더 3판을 거치며 초벌 감수 기준을 바꿨다.</p>
+  <a class="button" id="download" href="shorts-starter.zip" download="shorts-starter.zip">쇼츠 스타터 ZIP 내려받기</a>
+  <nav aria-label="목차"><a href="https://github.com/Jaeyeong-Lee/cheongseolmo-shorts-starter">GitHub 저장소</a><a href="#subscriptions">구독·API</a><a href="#samples">실제 영상 10편</a><a href="#flow">제작 흐름</a><a href="#stack">기술 스택</a><a href="#publish">업로드</a><a href="#starter">첫 편 시작하기</a></nav>
+</header>
+
+<section id="subscriptions">
+  <h2>쓰는 구독과 API</h2>
+  <p>대본·연출 판단, 자료조사, 감수는 가진 구독과 남은 한도에 맞춰 에이전트를 배정한다. 이미지·음성 생성 API는 해당 작업에 필요할 때 연결한다.</p>
+  <div class="table"><table>
+    <thead><tr><th>구독·도구</th><th>제작에서 맡긴 일</th></tr></thead>
+    <tbody>
+      <tr><td>Claude 구독 · Claude Code</td><td>Opus는 소재·대본·연출 판단을, Sonnet은 편집 수정과 업로드 준비를 맡긴 사례가 있다.</td></tr>
+      <tr><td>ChatGPT 구독 · Codex</td><td>다른 모델이 만든 초벌의 독립 감수와 구현에 쓰인다.</td></tr>
+      <tr><td>Google 구독 · Antigravity</td><td>Gemini로 초안과 반복 작업을 맡긴다. 버크셔 편에서는 내장 이미지 생성으로 배경 8장을 얻었다.</td></tr>
+      <tr><td>OpenCode Go</td><td>웹 자료와 원문 후보를 찾는다.</td></tr>
+      <tr><td>Hermes 줍줍</td><td>테크 피드와 레퍼런스를 수집하고, 가져다 쓸 연출 기법과 만드는 법을 정리한다.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="pair" style="margin-top:24px">
+    <div><h3>OpenRouter · 종량 API</h3><p>12월 8일 제작에서 Nano Banana Pro(<code>google/gemini-3-pro-image</code>)로 9:16 이미지를 생성했다. 스타터는 이 요청을 옮겼고, Nano Banana 2와 Gemini TTS도 모델을 지정해 호출할 수 있다. 채널에서는 Jev로 초벌 프레임을 감수한 사례도 있다. <a href="https://openrouter.ai/google/gemini-3-pro-image">이미지 모델</a> · <a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">음성 API</a></p></div>
+    <div><h3>Gemini API · 실제 내레이션 경로</h3><p>막간과 장면 사이에 어떤 쉼이 들어갈지 먼저 정한다. 채널에서는 Gemini 3.1 Flash TTS의 Fenrir로 한 번 읽고, FFmpeg로 1.2배속과 문장 간격을 맞춘 뒤 WAV와 타이밍을 얻었다. 스타터는 Google 직접 호출과 OpenRouter WAV 입력을 둘 다 받는다. <a href="https://ai.google.dev/gemini-api/docs/speech-generation">Gemini 음성 생성</a></p></div>
+  </div>
+</section>
+
+<section id="samples">
+  <h2>결과와 수정 과정이 다른 제작 사례 10편</h2>
+  <p>각 카드에서 첫 6초를 바로 재생할 수 있다. 조회수는 2026년 12월 8일 07:53 KST 인스타 기록 값이다.</p>
+  <h3 class="case-heading">인스타에서 많이 본 4편</h3>
+  <div class="gallery gallery-featured">
+    <figure>
+      <video id="ktx" src="media/ktx.mp4" poster="media/ktx.jpg" controls playsinline preload="none" aria-label="같은 부산행 KTX, 1시간 넘게 차이 첫 6초"></video>
+      <figcaption>11.7만 회 · 본편 v8, 릴스 표지 v9</figcaption>
+      <h4>같은 부산행 KTX, 1시간 넘게 차이</h4>
+      <p>같은 목적지로 가는 열차의 정차역과 수원 경유를 지도에서 나란히 보여줬다. 초벌에서 막대 분포와 시계 움직임을 고쳤고, 릴스는 2시간 18분과 3시간 27분을 크게 쓴 표지로 다시 게시했다.</p>
+      <div class="case-links"><a href="https://www.instagram.com/reel/DgljO5muoqe/">인스타 릴스</a> · <a href="https://www.youtube.com/shorts/L0VqaVAKNK4">YouTube 전체</a></div>
+    </figure>
+    <figure>
+      <video id="pigeon" src="media/pigeon.mp4" poster="media/pigeon.jpg" controls playsinline preload="none" aria-label="부전→청량리 비둘기호 첫 6초"></video>
+      <figcaption>9.0만 회 · 공개 v14</figcaption>
+      <h4>부전→청량리 비둘기호</h4>
+      <p>아침 9시에 탄 열차가 밤 9시 24분에 닿기까지, 정차역과 하늘색이 바뀐다. 여러 판에서 지도와 요약 화면을 손봤다. 릴스 댓글에는 이 열차를 탔던 사람들의 경험담도 올라왔다.</p>
+      <div class="case-links"><a href="https://www.instagram.com/reel/DgmlwZsOyL7/">인스타 릴스</a> · <a href="https://www.youtube.com/shorts/5qrjU6RykpA">YouTube 전체</a></div>
+    </figure>
+    <figure>
+      <video id="train1905" src="media/train1905.mp4" poster="media/train1905.jpg" controls playsinline preload="none" aria-label="1905년 서울→부산 기차 첫 6초"></video>
+      <figcaption>7.5만 회 · 공개 v3</figcaption>
+      <h4>1905년 서울→부산 기차</h4>
+      <p>출발을 아침 9시로 고정하고, 시대마다 도착하는 시각과 하늘색을 바꿨다. 열차 모양과 현대 KTX를 겹친 작은 지도를 더해 연도별 이동시간 차이를 보여줬다.</p>
+      <div class="case-links"><a href="https://www.instagram.com/reel/Dgi31WAOhsH/">인스타 릴스</a> · <a href="https://www.youtube.com/shorts/MSNGlZeYq0w">YouTube 전체</a></div>
+    </figure>
+    <figure>
+      <video id="tunnel" src="media/tunnel.mp4" poster="media/tunnel.jpg" controls playsinline preload="none" aria-label="시속 300km로 달리는 율현터널 첫 6초"></video>
+      <figcaption>5.3만 회 · 공개 v2</figcaption>
+      <h4>시속 300km로 달리는 율현터널</h4>
+      <p>첫 판의 ‘가장 긴 터널’을 ‘시속 300km로 10분 넘게 달리는 터널’로 바꿨다. 위성지도와 수직구 단면도를 더했고, 10분대는 정속으로 달린다는 가정에서 나온 계산값이다.</p>
+      <div class="case-links"><a href="https://www.instagram.com/reel/DggMdPqOyCh/">인스타 릴스</a> · <a href="https://www.youtube.com/shorts/26oYKWe3JEE">YouTube 전체</a></div>
+    </figure>
+  </div>
+  <h3 class="case-heading">초벌에서 최종까지 달랐던 6편</h3>
+  <div class="gallery">
+    <figure>
+      <video id="xerox" src="media/xerox.mp4" poster="media/xerox.jpg" controls playsinline preload="none" aria-label="제록스 PARC 첫 6초"></video>
+      <figcaption>11.28 · 두 가지 제작 방식</figcaption>
+      <h4>제록스 PARC</h4>
+      <p>초안·대본·조립을 나눈 판은 사진 카드가 이어졌다. 채택판은 한 세션이 대사와 연출을 함께 잡아 복사기 스캔 전환과 쌓이는 종이로 이야기를 보여줬다. 글씨 확대 같은 마무리는 Sonnet에 넘겼다.</p>
+      <a href="https://www.youtube.com/shorts/zt6L5iTRoGY">전체 편 보기</a>
+    </figure>
+    <figure>
+      <video id="busan" src="media/busan.mp4" poster="media/busan.jpg" controls playsinline preload="none" aria-label="서울에서 부산 자동차 편 첫 6초"></video>
+      <figcaption>12.02 · 스틸 6라운드</figcaption>
+      <h4>서울→부산 자동차</h4>
+      <p>스틸 6라운드 끝에 1970년은 도트, 오늘은 광택 있는 3D 전기차로 정했다. 다음 판에서도 HyperFrames·Three.js 프로젝트를 이어 썼다. 연도 칩과 첫 프레임 수정은 Sonnet이 맡았다.</p>
+      <a href="https://www.youtube.com/shorts/RbdlByl5ek8">전체 편 보기</a>
+    </figure>
+    <figure>
+      <video id="outbound" src="media/outbound.mp4" poster="media/outbound.jpg" controls playsinline preload="none" aria-label="한국인 출국 목적지 첫 6초"></video>
+      <figcaption>12.04 · 스틸 5판, 렌더 3판</figcaption>
+      <h4>한국인 출국 목적지</h4>
+      <p>스틸과 렌더를 오가면서 핵심 데이터 공백과 폰에서 카드가 빡빡한 구간을 늦게 발견했다. 이후 첫 스틸이나 초벌에 다른 계열 모델 감수를 넣고, 모든 카드 구간을 폰 폭으로 확인하기로 했다.</p>
+      <a href="https://www.youtube.com/shorts/HpT_TaTUvnY">전체 편 보기</a>
+    </figure>
+    <figure>
+      <video id="buffett" src="media/buffett.mp4" poster="media/buffett.jpg" controls playsinline preload="none" aria-label="워런 버핏과 1주 11억 원 첫 6초"></video>
+      <figcaption>12.02 · 공개 v9</figcaption>
+      <h4>워런 버핏과 1주 11억 원</h4>
+      <p>작은 평면 도해로 만든 초안에서 화면 전체를 채우는 사진과 차트로 바꿨다. 뒤에는 ‘액면분할’이 나오던 훅을 쉬운 질문으로 바꾸고, 두 줄 자막과 전환 직전 읽을 시간을 손봤다.</p>
+      <div class="case-links"><a href="https://www.youtube.com/shorts/x986pZjXa9E">YouTube 전체</a></div>
+    </figure>
+    <figure>
+      <video id="cheonan" src="media/cheonan.mp4" poster="media/cheonan.jpg" controls playsinline preload="none" aria-label="천안에서 인구가 늘고 줄어든 동네 첫 6초"></video>
+      <figcaption>11.18 제작 · v1→v2 본편 재렌더 기록 1회</figcaption>
+      <h4>천안에서 인구가 늘고 줄어든 동네</h4>
+      <p>지도 면적을 인구에 맞춰 늘리고 줄였다. 두 번째 판에서 동 이름을 첫 화면에 보여주고, 색 범례와 카메라 이동을 조정했다. 그 판을 공개했다.</p>
+      <div class="case-links"><a href="https://www.youtube.com/shorts/RNHivZhYGL4">YouTube 전체</a></div>
+    </figure>
+    <figure>
+      <video id="road" src="media/road.mp4" poster="media/road.jpg" controls playsinline preload="none" aria-label="도로 번호만 봐도 방향이 보인다 첫 6초"></video>
+      <figcaption>11.16 · 공개 v2, 수정판 첫 렌더 채택</figcaption>
+      <h4>도로 번호만 봐도 방향이 보인다</h4>
+      <p>홀수·짝수 노선을 지도 위에 차례로 그렸다. 공개판에서는 번호 규칙을 표지판과 묶고, 경부고속도로의 1번 예외를 마지막에 배치했다. 수정판은 첫 렌더에서 화면 점검을 통과했다.</p>
+      <div class="case-links"><a href="https://www.youtube.com/shorts/ysldPNnWlvI">YouTube 전체</a></div>
+    </figure>
+  </div>
+  <details class="note" style="margin-top:20px">
+    <summary>발췌 영상 자산 출처</summary>
+    <ul>
+      <li>제록스 PARC · 사진은 복사기 질감으로 바꿨다. <a href="https://commons.wikimedia.org/wiki/File:Museumofbusinesshistoryandtechnology_(32000832472).jpg">Xerox 914 사진, Marcin Wichary</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+      <li>서울→부산 자동차·기차, KTX 시간 비교, 율현터널, 천안 · produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. <a href="https://www.openstreetmap.org/copyright">도로 데이터 © OpenStreetMap contributors, ODbL</a></li>
+      <li>한국인 출국 목적지 · <a href="https://visibleearth.nasa.gov/">NASA Visible Earth, Blue Marble Next Generation</a> · <a href="https://www.naturalearthdata.com/">Natural Earth 경계 데이터</a></li>
+      <li>율현터널·천안 · Contains modified Copernicus Sentinel data 2025. 천안의 경계는 통계청 SGIS(공공누리 제1유형), <a href="https://github.com/vuski/admdongkor">admdongkor</a>(CC BY 4.0)를 사용했다.</li>
+      <li>비둘기호 · 지형과 열차는 자체 제작 캔버스 도해다. 노선과 도 경계에는 행정구역 데이터를 사용했다.</li>
+      <li>워런 버핏 · <a href="https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg">사진 Mark Hirschey</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. SelectUSA 사진은 U.S. International Trade Administration, 퍼블릭 도메인. 일부 배경은 AI 생성이다.</li>
+      <li>도로 번호 · <a href="https://www.naturalearthdata.com/">Natural Earth 지도 경계</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 위치 데이터</a></li>
+      <li>음성은 AI TTS다. 전체 영상의 자산 목록은 각 YouTube 영상 설명란에 있다.</li>
+    </ul>
+  </details>
+  <p class="note" style="margin-top:14px">사례 근거 · 인스타·틱톡 업로드 이력(12.08 스냅샷), 편별 로그북, 도로 번호 제작 기록, 버핏·서울→부산·출국 목적지 회고. <em>v</em>는 제작판 이름이다. 스틸·시험 렌더·최종 렌더는 기록에 적힌 단위로 표기했다.</p>
+</section>
+
+<section id="flow">
+  <h2>백로그에서 꺼낸 뒤 하는 일</h2>
+  <ol class="steps">
+    <li><div><h3>질문과 근거를 잡는다</h3><p>아이디어는 한 줄로 모아 둔다. 꺼낼 때는 시청자가 마지막에 알아갈 답, 첫 문장, 첫 화면에 보여줄 사실을 적는다. 결론을 좌우하는 근거 2~3개를 원문이나 실측으로 확인한다. 소재가 부족한 날은 백로그를 새로 엮고, 자유 웹검색이나 당일 이슈에서도 후보를 찾는다.</p></div></li>
+    <li><div><h3>대사와 화면을 같은 표에 쓴다</h3><p>컷마다 대사 옆에 그 순간 볼 지도·사진·차트·숫자를 놓는다. 대본과 연출이 강하게 연결된 편은 한 세션에 묶는다. 초안·자료조사·반복 수정은 일의 크기와 구독 한도를 보고 나눈다.</p></div></li>
+    <li><div><h3>스틸이나 짧은 움직임 견본으로 판단한다</h3><p>첫 장면부터 결론까지 장면별로 멈춰 보고, 폰 너비에서 글과 카드 간격을 확인한다. 카메라 이동과 전환 박자가 중요한 편은 몇 초 움직여 본다. 다른 계열 감수는 핵심 근거의 빈칸과 시청자가 바로 느낄 문제를 짚는다. 만든 세션이 고치고 jay가 이야기와 화면을 보고 고른다.</p></div></li>
+    <li><div><h3>최종 MP4와 업로드 키트를 묶는다</h3><p>목소리와 자막 시각을 맞추고 마지막 컷까지 소리와 움직임을 본다. 제목, 설명, 썸네일, 고정 댓글을 준비한다. 화면은 영상 내용에 쓰고 핵심 출처 1~2개는 고정 댓글, 나머지와 자산 출처는 설명란에 둔다. 채택한 판, 게시 ID, 다음에 바꿀 한 가지를 남긴다.</p></div></li>
+  </ol>
+  <p class="note" style="margin-top:16px">로그북에서 가져온 결정 D69 · 첫 연출 판단과 마무리의 모델 배분. D76 · 소재를 찾는 세 가지 경로. D77 · 첫 스틸 또는 초벌의 독립 감수.</p>
+</section>
+
+<section id="stack">
+  <h2>실제로 쓰는 코드와 도구</h2>
+  <div class="table"><table>
+    <thead><tr><th>도구</th><th>하는 일</th><th>스타터에서 볼 파일</th></tr></thead>
+    <tbody>
+      <tr><td>HyperFrames + HTML/CSS</td><td>세로 픽셀 크기, 장면, 자막, 오디오 트랙의 시간대를 정하고 MP4로 렌더한다.</td><td><code>index.html</code></td></tr>
+      <tr><td>GSAP · Three.js · Canvas</td><td>GSAP은 프레임이 언제 어떤 상태인지 결정한다. 서울→부산의 자동차는 Three.js, 출국 목적지 편은 별도 지리 데이터와 장면 코드가 화면을 맡았다.</td><td><code>index.html</code>에 GSAP 예제. 3D·지도는 소재에 맞춰 추가</td></tr>
+      <tr><td>Gemini TTS · Python</td><td>한 번 읽은 음성을 문장 단위로 자르고 속도와 쉼을 맞춘다. 생성된 타이밍으로 화면과 자막을 조정한다.</td><td><code>narration.json</code> · <code>tools/audio_make.py</code></td></tr>
+      <tr><td>FFmpeg · ffprobe</td><td>스틸을 표로 모으고, 해상도·길이·재생 속도·음량을 확인한다. 업로드 사본을 인코딩할 때 SSIM으로 비교한다.</td><td><code>tools/make_sheet.py</code> · <code>tools/qc.py</code></td></tr>
+      <tr><td>OpenRouter · 생성 스틸과 대체 음성</td><td>소재와 맞는 9:16 그림을 프롬프트로 요청한다. 음성은 WAV로 받아 기존 조립 도구에 넘긴다.</td><td><code>tools/openrouter_media.py</code></td></tr>
+      <tr><td>지도·자막·전환</td><td>지도 투영, 라벨 겹침, 노선 애니메이션에 쓰는 부품과 자동자막의 누적 문장을 정리하는 도구다.</td><td><code>tools/maplib/</code> · <code>tools/vtt2srt.py</code> · <code>tools/transitions.css</code></td></tr>
+      <tr><td>제작 기록 · 화면 룩</td><td>판과 렌더 결과를 남긴다. 내용에 맞으면 스튜디오의 라벤더 컬러·카드 CSS를 불러 쓴다.</td><td><code>tools/render_log.py</code> · <code>tools/look-lavender.css</code></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="margin-top:12px">서울→부산 편에서 <code>build/index.html:17</code>이 1080×1920 영역을 선언하고, <code>build/js/film.js:1290</code>이 GSAP 타임라인을 등록한다. <a href="https://github.com/heygen-com/hyperframes/blob/main/docs/reference/html-schema.mdx">HyperFrames HTML 스키마</a> · <a href="https://ffmpeg.org/documentation.html">FFmpeg 문서</a></p>
+  <h3>줍줍에서 뭐가 오나</h3>
+  <p>테크 소재를 찾을 때는 며칠치 피드에서 겹치는 주제를 본다. 마음에 드는 영상은 프레임을 보고 다음 편에도 쓸 기법과 만드는 법을 기록한다. 예를 들어 위성지도를 어둡게 깔고 지도 위에서 거리를 재는 구성이다. <a href="https://news.hada.io/">GeekNews</a> · <a href="https://news.ycombinator.com/">Hacker News</a> · <a href="https://github.com/trending">GitHub Trending</a> · <a href="https://huggingface.co/papers">Hugging Face Daily Papers</a> · <a href="https://www.youtube.com/shorts/Ys_2iyR1nYs">지도 연출 사례</a></p>
+</section>
+
+<section id="publish">
+  <h2>업로드는 두 경로로 이어진다</h2>
+  <div class="pair">
+    <div>
+      <h3>YouTube · Studio에서 컴퓨터 사용</h3>
+      <p>12월 8일 Studio 작업처럼, 확인된 판의 MP4를 로그인된 Chrome에서 열고 키트의 제목·설명을 넣는다. 설정을 확인하고 예약이면 날짜·시간·타임존을 고른다. 완료 화면의 영상 ID와 시각을 적는다. 에이전트는 화면에서 파일 입력과 선택지를 찾고, 한글은 클립보드로 넣는다.</p>
+      <a href="https://support.google.com/youtube/answer/57407">YouTube 업로드 안내</a>
+    </div>
+    <div>
+      <h3>Instagram · Graph API</h3>
+      <p>12월 8일 발급한 Unified Login 토큰은 릴스 14편 댓글을 읽고 답글을 게시하는 데 사용됐다. 스타터는 같은 인증 경로로 릴스 컨테이너 생성 → <code>FINISHED</code> 확인 → 게시 흐름을 제공한다. 받는 사람은 자기 계정 토큰과 Meta가 가져갈 HTTPS MP4 주소를 준비한다.</p>
+      <a href="https://www.postman.com/meta/instagram/request/gabnx7r/publish-reel">Meta의 릴스 게시 API</a>
+    </div>
+  </div>
+</section>
+
+<section id="starter">
+  <h2>아이디어로 한 편 만드는 방법</h2>
+  <p>ZIP을 풀고 <code>IDEA.md</code>에 한 줄을 넣는다. 폴더를 에이전트에 주면 <code>AGENTS.md</code>의 소재, 연출, 초벌, 납품 순서로 진행한다. <code>BRIEF.md</code>는 대본과 장면을 맞추는 표, <code>UPLOAD.md</code>는 내보낼 판과 게시 정보를 적는 양식이다. <code>README.md</code>에는 스틸·렌더·오디오·업로드 명령까지 들어 있다.</p>
+  <blockquote class="prompt">IDEA.md를 보고 한 편의 질문과 훅을 잡아 줘. 핵심 근거와 컷별 대사·화면을 BRIEF.md에 적고, 소재에 맞는 연출로 index.html을 만들어 줘. 폰 폭 스틸과 초벌 MP4를 보여 준 뒤 피드백을 반영하고 최종 영상과 업로드 키트를 준비해 줘.</blockquote>
+  <p>템플릿은 훅과 근거의 두 컷으로 시작한다. 직접 렌더한 결과는 <strong>1080×1920, 30fps, 6초</strong>다. 실제 편에서는 장면과 음성 길이를 바꿔 이어 쓴다.</p>
+  <pre><code>npx hyperframes@0.10.23 check
+mkdir -p renders
+npx hyperframes@0.10.23 render --fps 30 --quality draft -o renders/demo-draft.mp4
+python3 tools/make_sheet.py . --times 0.5,2.8,4.5 --ver demo --out stills</code></pre>
+  <a href="#download">스타터 ZIP 받는 곳으로</a>
+</section>
+</main>
+<footer class="note">사례 근거&nbsp; 제록스 PARC 회고(11.28) · 서울→부산 자동차 회고(12.02) · 출국 목적지 회고 및 로그북 D77(12.04) · YouTube Studio 업로드 레시피와 IG 연동 DEVLOG(12.08)</footer>
+</body>
+</html>

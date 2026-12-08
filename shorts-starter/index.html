@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>청설모 잡학 쇼츠 스타터</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  #main { position: relative; width: 1080px; height: 1920px; background: #f0f3ed; color: #16271e; overflow: hidden; }
+  .clip { position: absolute; inset: 0; box-sizing: border-box; padding: 385px 156px 0 140px; }
+  .label { margin: 0 0 36px; font-size: 48px; font-weight: 700; color: #325240; }
+  h1, h2 { margin: 0; font-size: 96px; letter-spacing: -.055em; line-height: 1.15; }
+  .detail { margin: 58px 0 0; font-size: 55px; line-height: 1.4; }
+  #marker { margin: 75px 0 0; width: 600px; height: 16px; border: 0; background: #35694b; transform-origin: left center; }
+  #evidence { background: #16271e; color: #f0f3ed; }
+  #evidence .label { color: #b6d4ba; }
+</style>
+</head>
+<body>
+<main id="main" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="6">
+  <section id="hook" class="clip" data-start="0" data-duration="3" data-track-index="0">
+    <p class="label">서울→부산 자동차 편</p>
+    <h1>영상 한 편을<br>어디서 고칠까?</h1>
+    <hr id="marker" aria-hidden="true">
+  </section>
+  <section id="evidence" class="clip" data-start="3" data-duration="3" data-track-index="0">
+    <p class="label">렌더 전 화면 검토</p>
+    <h2>스틸 6라운드</h2>
+    <p class="detail">1970년은 도트<br>오늘은 3D 전기차</p>
+  </section>
+  <!-- 실측한 음성 길이에 맞춰 속성을 채운 뒤 이 요소를 추가한다.
+  <audio id="narration" class="clip" src="assets/narration.wav" data-start="0" data-duration="6" data-track-index="1"></audio>
+  -->
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>
+  const timeline = gsap.timeline({ paused: true });
+  timeline.fromTo("#marker", { scaleX: 0.08 }, { scaleX: 1, duration: 2.6, ease: "none" }, 0);
+  timeline.fromTo("#evidence > *", { y: 65, opacity: 0.1 }, { y: 0, opacity: 1, duration: 0.55 }, 3);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = timeline;
+</script>
+</body>
+</html>

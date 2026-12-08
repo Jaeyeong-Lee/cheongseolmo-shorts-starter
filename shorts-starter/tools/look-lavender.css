@@ -1,0 +1,50 @@
+/* 룩: 라벤더 (2026-12-01 채택) — _레퍼런스/룩-라벤더-2026-12-01.md
+   사용: <link rel="stylesheet" href=".../look-lavender.css"> 후 .lv-* 클래스
+   1080x1920 세로 프레임 기준. 액센트는 보라 하나만 쓴다. */
+
+:root{
+  --lv-bg1:#F7F5FE; --lv-bg2:#EDEAF8; --lv-bg3:#E6E2F4;
+  --lv-card1:#F3F0FC; --lv-card2:#E7E2F7;
+  --lv-purple:#7C5CE6; --lv-purple-mid:#B7A6F0; --lv-purple-soft:#D9D1F3;
+  --lv-ink:#241C3D; --lv-body:#5A5080; --lv-mono:#8B7FBE;
+  --lv-chip-bg:#FFFFFF; --lv-chip-bd:#DAD3F2; --lv-chip-fg:#5B4B94;
+  --lv-shadow:0 24px 60px rgba(84,62,160,.16);
+  --lv-mono-family:"SF Mono",Menlo,ui-monospace,monospace;
+  --lv-sans:"Apple SD Gothic Neo","Helvetica Neue",sans-serif;
+}
+
+.lv{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(ellipse at 20% 10%,var(--lv-bg1) 0%,var(--lv-bg2) 45%,var(--lv-bg3) 100%);
+  font-family:var(--lv-sans);color:var(--lv-ink);-webkit-font-smoothing:antialiased;
+  margin:0;box-sizing:border-box}
+
+.lv *{box-sizing:border-box;margin:0;padding:0}
+.lv-mono{font-family:var(--lv-mono-family);letter-spacing:.06em;text-transform:uppercase;color:var(--lv-mono);font-weight:600}
+.lv-title{font-size:100px;line-height:1.14;font-weight:900;letter-spacing:-.035em;color:var(--lv-ink)}
+.lv-title em{font-style:normal;color:var(--lv-purple)}
+.lv-num{font-size:118px;line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--lv-ink)}
+.lv-body{font-size:42px;line-height:1.5;font-weight:600;color:var(--lv-body)}
+
+.lv-card{background:linear-gradient(180deg,var(--lv-card1) 0%,var(--lv-card2) 100%);
+  border:2px solid #fff;border-radius:34px;box-shadow:var(--lv-shadow);position:relative;overflow:hidden}
+.lv-card>.lv-mono{position:absolute;top:34px;left:36px;font-size:24px}
+
+.lv-chip{display:inline-flex;align-items:center;gap:8px;background:var(--lv-chip-bg);
+  border:2px solid var(--lv-chip-bd);border-radius:999px;padding:10px 20px;font-size:26px;
+  color:var(--lv-chip-fg);font-weight:700;font-family:var(--lv-mono-family);letter-spacing:.06em;text-transform:uppercase}
+
+.lv-bar{height:22px;background:#fff;border-radius:11px;overflow:hidden}
+.lv-bar>i{display:block;height:100%;background:var(--lv-purple)}
+.lv-bar>i.mid{background:var(--lv-purple-mid)}
+.lv-bar>i.soft{background:var(--lv-purple-soft)}
+
+.lv-iso{transform:rotate(-12deg) skewX(-18deg);position:absolute}
+.lv-iso i{position:absolute;background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(90,70,160,.12)}
+.lv-iso i.on{background:var(--lv-purple)}
+
+.lv-badge{background:var(--lv-purple);color:#fff;border-radius:14px;padding:12px 20px;
+  font-family:var(--lv-mono-family);font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+.lv-badge.ghost{background:#fff;color:var(--lv-chip-fg);border:2px solid var(--lv-chip-bd)}
+
+.lv-src{position:absolute;bottom:60px;left:88px;font-family:var(--lv-mono-family);
+  font-size:24px;letter-spacing:.06em;color:#8B82AE}

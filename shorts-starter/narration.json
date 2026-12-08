@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.1-flash-tts-preview",
+  "voice": "Fenrir",
+  "tempo": 1.2,
+  "gap": 0.2,
+  "sentences": [
+    "영상 한 편을 어디서 고칠까?",
+    "렌더 전에 스틸을 여섯 번 봤습니다."
+  ]
+}

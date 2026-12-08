@@ -1,0 +1,34 @@
+/* 전환 7종 — 38초 8컷 기준. _레퍼런스/방법론/전환-라이브러리-2026-12-01.md
+   사용: 들어오는 컷에 .tr-<이름> + style="--d:<길이>s" 를 준다. 나가는 컷은 그대로 둔다.
+   이웃한 컷이 같은 전환을 쓰지 않는다(8컷 = 전환 7개 = 7종 한 번씩). */
+
+[class*="tr-"]{animation-duration:var(--d,.35s);animation-fill-mode:both;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+
+/* 1. cut — 길이 0. 아무 효과 없음. 가장 강한 컷은 아무것도 안 할 때 나온다 */
+.tr-cut{animation-duration:.001s}
+
+/* 2. whip — 옆으로 튕기며 들어옴(모션블러 대신 살짝 기울임) */
+@keyframes trWhip{from{transform:translateX(12%) skewX(-6deg);filter:blur(6px);opacity:.2}to{transform:none;filter:none;opacity:1}}
+.tr-whip{animation-name:trWhip}
+
+/* 3. fade — 검정을 거치지 않고 겹쳐 사라짐 */
+@keyframes trFade{from{opacity:0}to{opacity:1}}
+.tr-fade{animation-name:trFade}
+
+/* 4. slam — 위에서 내려찍힘 + 짧은 그림자 */
+@keyframes trSlam{0%{transform:translateY(-8%) scale(1.04);box-shadow:0 40px 80px rgba(0,0,0,.55)}70%{transform:translateY(0) scale(.995)}100%{transform:none;box-shadow:none}}
+.tr-slam{animation-name:trSlam;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+
+/* 5. wipe — 왼쪽에서 열림(clip-path) */
+@keyframes trWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.tr-wipe{animation-name:trWipe}
+
+/* 6. zoom — 뒤에서 커지며 들어옴 */
+@keyframes trZoom{from{transform:scale(1.12);opacity:.35}to{transform:none;opacity:1}}
+.tr-zoom{animation-name:trZoom}
+
+/* 7. fold — 종이가 앞으로 꺾이며 펴짐(누적 3D) */
+@keyframes trFold{from{transform:perspective(1400px) rotateX(-42deg) translateY(4%);transform-origin:50% 0%;opacity:.6}to{transform:none;opacity:1}}
+.tr-fold{animation-name:trFold;transform-origin:50% 0%}
+
+/* 길이 권장값: cut 0 / whip .25 / slam .30 / wipe .35 / fade .40 / zoom .40 / fold .50 */
